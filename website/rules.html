@@ -7,12 +7,19 @@
   <meta name="description" content="Devil's Advocate veto gates, Risk Commander ATR bracket geometry, and emergency kill-switch circuit breakers.">
   <link rel="canonical" href="https://codesphere-u.github.io/ARGUS-AI/rules.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.2.0">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="index.html"><img src="favicon.svg" alt="ARGUS AI"><span>ARGUS AI</span></a>
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="ARGUS AI logo">
+        <span>ARGUS AI</span>
+        <span class="brand-tag">v2.2.0</span>
+      </a>
       <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
         <a href="index.html">Overview</a>
@@ -20,17 +27,21 @@
         <a href="proof.html">Backtest Proof</a>
         <a class="active" href="rules.html">Risk Rules</a>
         <a href="docs.html">Docs</a>
-        <a class="nav-cta" href="https://github.com/codesphere-u/ARGUS-AI/releases/tag/v2.2.0">v2.2.0 Release</a>
+        <div class="nav-actions">
+          <button id="search-trigger" class="icon-btn" type="button">Search <kbd>⌘K</kbd></button>
+          <button id="theme-toggle" class="icon-btn" type="button">Light</button>
+          <a class="nav-cta" href="https://github.com/codesphere-u/ARGUS-AI">GitHub</a>
+        </div>
       </nav>
     </div>
   </header>
 
   <main class="container" style="padding: 3rem 0 4rem;">
-    <span class="eyebrow">Deterministic Capital Protection</span>
+    <span class="pill pill-emerald">Deterministic Capital Protection</span>
     <h1>Risk Commander &amp; Veto Rules</h1>
-    <p class="lead">Five non-negotiable invariants enforced on every TradePassport before order routing.</p>
+    <p class="lead">Five non-negotiable invariants enforced on every TradePassport before order routing—plus an institutional Emergency Kill-Switch circuit breaker.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" style="margin-bottom:2rem;">
       <table>
         <thead>
           <tr><th>Rule ID</th><th>Threshold / Formula</th><th>Enforcement</th></tr>
@@ -44,15 +55,28 @@
         </tbody>
       </table>
     </div>
+
+    <div class="card">
+      <div class="card-meta amber">EMERGENCY CIRCUIT BREAKER</div>
+      <h3>EmergencyKillSwitch (<code>argus_emergency_kill_switch</code>)</h3>
+      <p>Operators or automated risk monitors can invoke <code>TRIP</code>, <code>STATUS</code>, or <code>RESET</code> via CLI or MCP. When tripped, all open Alpaca orders are cancelled and <code>alpaca_dispatch_bracket_order</code> hard-blocks execution until an audited reset is recorded.</p>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <div><strong>ARGUS AI v2.2.0</strong> · Risk Rules</div>
-      <div class="footer-links"><a href="index.html">Overview</a><a href="studio.html">Committee Studio</a><a href="docs.html">Docs</a></div>
+      <div class="footer-links"><a href="index.html">Overview</a><a href="studio.html">Committee Studio</a><a href="proof.html">Backtest Proof</a><a href="docs.html">Docs</a></div>
     </div>
   </footer>
+
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="modal">
+      <input id="search-input" class="modal-input" type="search" placeholder="Search pages, MCP tools, risk rules, backtest invariants...">
+      <div id="search-results" class="modal-results"></div>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=2.2.0"></script>
 </body>
 </html>

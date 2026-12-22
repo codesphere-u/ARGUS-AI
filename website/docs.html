@@ -4,15 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation — ARGUS AI v2.2.0</title>
-  <meta name="description" content="Installation, CLI commands, walk-forward backtesting, TradePassport replay, and MCP JSON-RPC 2.0 docs for ARGUS AI v2.2.0.">
+  <meta name="description" content="Installation, CLI commands, MCP server tools, and environment configuration for ARGUS AI v2.2.0.">
   <link rel="canonical" href="https://codesphere-u.github.io/ARGUS-AI/docs.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.2.0">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="index.html"><img src="favicon.svg" alt="ARGUS AI"><span>ARGUS AI</span></a>
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="ARGUS AI logo">
+        <span>ARGUS AI</span>
+        <span class="brand-tag">v2.2.0</span>
+      </a>
       <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
         <a href="index.html">Overview</a>
@@ -20,65 +27,109 @@
         <a href="proof.html">Backtest Proof</a>
         <a href="rules.html">Risk Rules</a>
         <a class="active" href="docs.html">Docs</a>
-        <a class="nav-cta" href="https://github.com/codesphere-u/ARGUS-AI/releases/tag/v2.2.0">v2.2.0 Release</a>
+        <div class="nav-actions">
+          <button id="search-trigger" class="icon-btn" type="button">Search <kbd>⌘K</kbd></button>
+          <button id="theme-toggle" class="icon-btn" type="button">Light</button>
+          <a class="nav-cta" href="https://github.com/codesphere-u/ARGUS-AI">GitHub</a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main class="container docs-layout">
-    <aside class="docs-sidebar" aria-label="Documentation sections">
-      <h4>ARGUS AI Docs</h4>
-      <a class="active" href="#install">1. Installation</a>
-      <a href="#cli">2. CLI Workflows</a>
-      <a href="#backtest">3. Backtest &amp; Replay</a>
-      <a href="#mcp">4. MCP Server</a>
-      <a href="#workbench">5. HTTP Workbench</a>
-    </aside>
+  <main class="container" style="padding: 3rem 0 4rem;">
+    <div class="docs-layout">
+      <aside class="docs-toc" aria-label="On this page">
+        <h4>Documentation</h4>
+        <a href="#install">Installation</a>
+        <a href="#mcp-tools">MCP Tools (5)</a>
+        <a href="#cli">CLI Commands</a>
+        <a href="#env">Environment</a>
+      </aside>
 
-    <article class="docs-article">
-      <span class="eyebrow">Reference · v2.2.0</span>
-      <h1 style="margin-top:0.85rem;">ARGUS AI Documentation</h1>
-      <p class="lead">Run the 7-agent investment committee offline in deterministic paper mode, replay Trade Passports, or expose tools over MCP.</p>
+      <div>
+        <span class="pill">ARGUS AI v2.2.0 Docs</span>
+        <h1>Installation, CLI &amp; MCP Reference</h1>
+        <p class="lead">Run ARGUS AI deterministically offline with zero API keys, or connect Alpaca paper/live trading and LLM providers via environment variables.</p>
 
-      <section id="install">
-        <h2>1. Installation</h2>
-        <pre class="code-block">git clone https://github.com/codesphere-u/ARGUS-AI.git
-cd ARGUS-AI
-uv sync --extra dev</pre>
-      </section>
+        <section id="install" style="margin-top:2rem;">
+          <h2>Installation</h2>
+          <div class="code-head">
+            <span>pip / uv</span>
+            <button class="copy-btn" type="button" data-copy='pip install "argus-ai-trading[mcp]"'>Copy</button>
+          </div>
+          <pre class="code-block">pip install "argus-ai-trading[mcp]"
+# Or from source:
+git clone https://github.com/codesphere-u/ARGUS-AI.git
+cd ARGUS-AI && uv sync --all-extras</pre>
+        </section>
 
-      <section id="cli">
-        <h2>2. CLI Workflows</h2>
-        <pre class="code-block">argus adversarial-demo
-argus single --ticker NVDA --regime CHOPPY --vix 24
-argus kill-switch --trigger-kill</pre>
-      </section>
+        <section id="mcp-tools" style="margin-top:2.5rem;">
+          <h2>MCP Server Tools (5)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Tool Name</th><th>Mode</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>argus_convene_committee</code></td><td>Write</td><td>Convenes the 7-agent committee, applies Devil's Advocate stress-test, and seals a TradePassport.</td></tr>
+                <tr><td><code>argus_get_trade_passport</code></td><td>Read-only</td><td>Retrieves an immutable cryptographic TradePassport by <code>passport_id</code>.</td></tr>
+                <tr><td><code>argus_emergency_kill_switch</code></td><td>Destructive</td><td><code>TRIP</code>, <code>STATUS</code>, or <code>RESET</code> institutional circuit breaker and cancel open Alpaca orders.</td></tr>
+                <tr><td><code>alpaca_get_portfolio_telemetry</code></td><td>Read-only</td><td>Fetches equity, buying power, daily PnL, and open positions from Alpaca.</td></tr>
+                <tr><td><code>alpaca_dispatch_bracket_order</code></td><td>Destructive</td><td>Routes a pre-verified entry + stop-loss + take-profit bracket order to Alpaca.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section id="backtest">
-        <h2>3. Backtest &amp; Passport Replay</h2>
-        <pre class="code-block">argus backtest --ticker NVDA --bars 120 --regime CHOPPY --vix 26
-argus replay --passport argus_ai/data/passports/PASSPORT-20261109-1F5BB2.json</pre>
-      </section>
+        <section id="cli" style="margin-top:2.5rem;">
+          <h2>CLI Commands</h2>
+          <div class="code-head">
+            <span>Terminal</span>
+            <button class="copy-btn" type="button" data-copy="argus evaluate NVDA --price 182.40 --regime BULLISH --vix 17.5">Copy</button>
+          </div>
+          <pre class="code-block"># Evaluate an asset through the 7-agent committee
+argus evaluate NVDA --price 182.40 --regime BULLISH --vix 17.5
 
-      <section id="mcp">
-        <h2>4. MCP JSON-RPC 2.0 Server</h2>
-        <p>Start the stdio MCP server with <code>argus mcp</code> to expose <code>argus_convene_committee</code>, <code>argus_emergency_kill_switch</code>, and <code>alpaca_get_portfolio_telemetry</code>.</p>
-      </section>
+# Run point-in-time walk-forward backtest
+argus backtest NVDA --bars 120 --initial-capital 100000
 
-      <section id="workbench">
-        <h2>5. HTTP Workbench</h2>
-        <pre class="code-block">argus serve --host 127.0.0.1 --port 8080</pre>
-      </section>
-    </article>
+# Start stdio MCP server
+argus-mcp</pre>
+        </section>
+
+        <section id="env" style="margin-top:2.5rem;">
+          <h2>Environment Variables</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Variable</th><th>Default</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ALPACA_PAPER</code></td><td><code>true</code></td><td>Keeps order routing in paper-trading mode unless explicitly disabled.</td></tr>
+                <tr><td><code>ALPACA_API_KEY</code> / <code>ALPACA_SECRET_KEY</code></td><td><em>unset</em></td><td>Optional Alpaca broker credentials; falls back to offline mock telemetry when unset.</td></tr>
+                <tr><td><code>ARGUS_USE_LLM</code></td><td><code>false</code></td><td>Enables optional LLM synthesis; deterministic rule engine runs offline by default.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div><strong>ARGUS AI v2.2.0</strong> · Documentation</div>
-      <div class="footer-links"><a href="index.html">Overview</a><a href="studio.html">Committee Studio</a><a href="https://github.com/codesphere-u/ARGUS-AI">GitHub</a></div>
+      <div><strong>ARGUS AI v2.2.0</strong> · Docs</div>
+      <div class="footer-links"><a href="index.html">Overview</a><a href="studio.html">Committee Studio</a><a href="proof.html">Backtest Proof</a><a href="rules.html">Risk Rules</a></div>
     </div>
   </footer>
+
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="modal">
+      <input id="search-input" class="modal-input" type="search" placeholder="Search pages, MCP tools, risk rules, backtest invariants...">
+      <div id="search-results" class="modal-results"></div>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=2.2.0"></script>
 </body>
 </html>

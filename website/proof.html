@@ -7,12 +7,19 @@
   <meta name="description" content="Walk-forward backtesting invariants, PointInTimeGuard guarantees, and TradePassport SHA-256 replay verification.">
   <link rel="canonical" href="https://codesphere-u.github.io/ARGUS-AI/proof.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.2.0">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="index.html"><img src="favicon.svg" alt="ARGUS AI"><span>ARGUS AI</span></a>
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="ARGUS AI logo">
+        <span>ARGUS AI</span>
+        <span class="brand-tag">v2.2.0</span>
+      </a>
       <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
         <a href="index.html">Overview</a>
@@ -20,17 +27,21 @@
         <a class="active" href="proof.html">Backtest Proof</a>
         <a href="rules.html">Risk Rules</a>
         <a href="docs.html">Docs</a>
-        <a class="nav-cta" href="https://github.com/codesphere-u/ARGUS-AI/releases/tag/v2.2.0">v2.2.0 Release</a>
+        <div class="nav-actions">
+          <button id="search-trigger" class="icon-btn" type="button">Search <kbd>⌘K</kbd></button>
+          <button id="theme-toggle" class="icon-btn" type="button">Light</button>
+          <a class="nav-cta" href="https://github.com/codesphere-u/ARGUS-AI">GitHub</a>
+        </div>
       </nav>
     </div>
   </header>
 
   <main class="container" style="padding: 3rem 0 4rem;">
-    <span class="eyebrow eyebrow-amber">Point-in-Time &amp; Counterfactual Proof</span>
+    <span class="pill pill-amber">Point-in-Time &amp; Counterfactual Proof</span>
     <h1>Walk-Forward Backtest &amp; Passport Replay</h1>
-    <p class="lead">Every backtest enforces strict timestamp ordering and compares the 7-agent committee against a naive single-agent baseline.</p>
+    <p class="lead">Every backtest enforces strict timestamp ordering via <code>PointInTimeGuard</code>, deducts realistic spread/slippage costs, and compares the 7-agent committee against a naive single-agent baseline.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" style="margin-bottom: 2rem;">
       <table>
         <thead>
           <tr><th>Invariant</th><th>Verifier</th><th>Guaranteed Property</th></tr>
@@ -43,15 +54,43 @@
         </tbody>
       </table>
     </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-meta emerald">RUN WALK-FORWARD BACKTEST</div>
+        <h3>Deterministic CLI Verification</h3>
+        <div class="code-head" style="margin-top:0.8rem;">
+          <span>Terminal</span>
+          <button class="copy-btn" type="button" data-copy="argus backtest NVDA --bars 120 --initial-capital 100000">Copy</button>
+        </div>
+        <pre class="code-block">argus backtest NVDA --bars 120 --initial-capital 100000</pre>
+      </div>
+      <div class="card">
+        <div class="card-meta">CRYPTOGRAPHIC REPLAY</div>
+        <h3>Verify Sealed TradePassports</h3>
+        <div class="code-head" style="margin-top:0.8rem;">
+          <span>Terminal</span>
+          <button class="copy-btn" type="button" data-copy="pytest tests/test_backtest_and_replay.py -v">Copy</button>
+        </div>
+        <pre class="code-block">pytest tests/test_backtest_and_replay.py -v</pre>
+      </div>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <div><strong>ARGUS AI v2.2.0</strong> · Backtest Proof</div>
-      <div class="footer-links"><a href="index.html">Overview</a><a href="rules.html">Risk Rules</a><a href="docs.html">Docs</a></div>
+      <div class="footer-links"><a href="index.html">Overview</a><a href="studio.html">Committee Studio</a><a href="rules.html">Risk Rules</a><a href="docs.html">Docs</a></div>
     </div>
   </footer>
+
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="modal">
+      <input id="search-input" class="modal-input" type="search" placeholder="Search pages, MCP tools, risk rules, backtest invariants...">
+      <div id="search-results" class="modal-results"></div>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=2.2.0"></script>
 </body>
 </html>
